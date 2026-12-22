@@ -1,9 +1,8 @@
 import * as THREE from "three";
 import { fit, glowTex, makeRenderer } from "./helpers";
 
-export function mountAmbientScene(canvas: HTMLCanvasElement, contact = false) {
+export function mountAmbientScene(canvas: HTMLCanvasElement) {
   const renderer = makeRenderer(canvas, 1.5);
-  renderer.toneMappingExposure = contact ? 1.1 : 1.05;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 200);
   camera.position.set(0, 0, 16);

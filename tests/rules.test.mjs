@@ -6,6 +6,7 @@ import {
   initializeTestEnvironment,
 } from "@firebase/rules-unit-testing";
 import { doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
+import { ref, uploadBytes, getBytes } from "firebase/storage";
 
 let env;
 
@@ -13,6 +14,7 @@ before(async () => {
   env = await initializeTestEnvironment({
     projectId: "demo-sandex",
     firestore: { rules: readFileSync("firestore.rules", "utf8") },
+    storage: { rules: readFileSync("storage.rules", "utf8") },
   });
 });
 
@@ -78,4 +80,41 @@ test("active admins can approve pending users and strangers cannot read profiles
   );
   const stranger = env.authenticatedContext("bob", { email: "bob@example.com" });
   await assertFails(getDoc(doc(stranger.firestore(), "users/alice")));
+});
+
+test("active users can write only their own image avatar", async () => {
+  await env.withSecurityRulesDisabled(async (context) => {
+    await setDoc(doc(context.firestore(), "users/alice"), {
+      ...pending,
+      status: "active",
+    });
+    await setDoc(doc(context.firestore(), "users/admin"), {
+      ...pending,
+      email: "admin@example.com",
+      role: "admin",
+      status: "active",
+      allowedApps: ["profile", "users"],
+    });
+  });
+  const image = new Uint8Array([137, 80, 78, 71]);
+  const alice = env.authenticatedContext("alice", { email: "new@example.com" });
+  await assertSucceeds(
+    uploadBytes(ref(alice.storage(), "users/alice/avatar"), image, {
+      contentType: "image/png",
+    }),
+  );
+  await assertFails(
+    uploadBytes(ref(alice.storage(), "users/admin/avatar"), image, {
+      contentType: "image/png",
+    }),
+  );
+  await assertFails(
+    uploadBytes(ref(alice.storage(), "users/alice/avatar"), image, {
+      contentType: "text/plain",
+    }),
+  );
+  const admin = env.authenticatedContext("admin", { email: "admin@example.com" });
+  await assertSucceeds(getBytes(ref(admin.storage(), "users/alice/avatar")));
+  const stranger = env.authenticatedContext("bob", { email: "bob@example.com" });
+  await assertFails(getBytes(ref(stranger.storage(), "users/alice/avatar")));
 });

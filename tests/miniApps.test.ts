@@ -9,6 +9,7 @@ const staff: Profile = {
   title: "",
   phone: "",
   notes: "",
+  photoURL: "",
   role: "staff",
   status: "active",
   allowedApps: ["profile"],

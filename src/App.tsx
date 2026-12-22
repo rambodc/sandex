@@ -1,12 +1,7 @@
 import { useEffect, useState } from "react";
 import { AuthProvider, useAuth } from "./auth/AuthContext";
 import { currentPath } from "./nav";
-import { Link } from "./components/Link";
-import { PublicNav } from "./components/PublicNav";
 import { HomePage } from "./pages/HomePage";
-import { ApproachPage } from "./pages/ApproachPage";
-import { ResearchPage } from "./pages/ResearchPage";
-import { ContactPage } from "./pages/ContactPage";
 import {
   AcceptInvitePage,
   ForgotPasswordPage,
@@ -15,6 +10,19 @@ import {
   SignInPage,
 } from "./pages/AuthPages";
 import { Portal } from "./portal/Portal";
+
+const AUTH_PATHS = [
+  "/signin",
+  "/request-access",
+  "/pending",
+  "/forgot-password",
+  "/accept-invite",
+  "/auth/action",
+];
+
+function isKnownPath(path: string) {
+  return path === "/" || AUTH_PATHS.includes(path) || path.startsWith("/portal");
+}
 
 function Routes() {
   const [path, setPath] = useState(currentPath);
@@ -29,9 +37,6 @@ function Routes() {
   useEffect(() => {
     const titles: Record<string, string> = {
       "/": "Sandex — Subsurface heat, rethought.",
-      "/approach": "Sandex — Approach",
-      "/research": "Sandex — Research",
-      "/contact": "Sandex — Contact",
       "/signin": "Sandex — Sign in",
       "/request-access": "Sandex — Request access",
       "/pending": "Sandex — Pending approval",
@@ -41,8 +46,7 @@ function Routes() {
       "/portal": "Sandex — Workspace",
     };
     document.title = titles[path] || (path.startsWith("/portal") ? "Sandex — Workspace" : "Sandex");
-    const robots = path.startsWith("/portal") ||
-      ["/signin", "/request-access", "/pending", "/forgot-password", "/accept-invite", "/auth/action"].includes(path);
+    const robots = path.startsWith("/portal") || AUTH_PATHS.includes(path);
     let meta = document.querySelector('meta[name="robots"]');
     if (!meta) {
       meta = document.createElement("meta");
@@ -53,6 +57,7 @@ function Routes() {
   }, [path]);
 
   let view = path;
+  if (!isKnownPath(path)) view = "/";
   if (!loading) {
     if (path === "/pending") {
       if (!user) view = "/signin";
@@ -67,27 +72,13 @@ function Routes() {
   }, [path, view]);
 
   if (view === "/") return <HomePage />;
-  if (view === "/approach") return <ApproachPage />;
-  if (view === "/research") return <ResearchPage />;
-  if (view === "/contact") return <ContactPage />;
   if (view === "/signin") return <SignInPage />;
   if (view === "/request-access") return <RequestAccessPage />;
   if (view === "/pending") return <PendingPage />;
   if (view === "/forgot-password") return <ForgotPasswordPage />;
   if (view === "/accept-invite" || view === "/auth/action") return <AcceptInvitePage />;
   if (view.startsWith("/portal")) return <Portal path={path.startsWith("/portal") ? path : "/portal"} />;
-  return (
-    <div className="stage">
-      <PublicNav path={view} />
-      <section className="copy">
-        <h1>Page not found.</h1>
-        <p className="lede">That address is not part of the Sandex site.</p>
-        <Link className="action" to="/">
-          Return home
-        </Link>
-      </section>
-    </div>
-  );
+  return <HomePage />;
 }
 
 export default function App() {

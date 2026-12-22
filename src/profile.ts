@@ -21,6 +21,7 @@ export function normalizeProfile(uid: string, data: Record<string, unknown>): Pr
     title: String(data.title || ""),
     phone: String(data.phone || ""),
     notes: String(data.notes || ""),
+    photoURL: String(data.photoURL || ""),
     role: data.role === "admin" ? "admin" : "staff",
     status:
       data.status === "active" || data.status === "disabled"
@@ -47,6 +48,7 @@ export async function createPendingProfile(input: {
     title: "",
     phone: "",
     notes: "",
+    photoURL: "",
     role: "staff" satisfies Role,
     status: "pending" satisfies Status,
     allowedApps: ["profile"],
@@ -64,6 +66,13 @@ export async function updateOwnProfile(
     title: fields.title.trim(),
     phone: fields.phone.trim(),
     notes: fields.notes.trim(),
+    updatedAt: serverTimestamp(),
+  });
+}
+
+export async function updateOwnPhotoURL(uid: string, photoURL: string) {
+  await updateDoc(doc(getFirebaseDb(), "users", uid), {
+    photoURL,
     updatedAt: serverTimestamp(),
   });
 }

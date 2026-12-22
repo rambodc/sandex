@@ -1,7 +1,8 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { sendPasswordResetEmail } from "firebase/auth";
 import { getFirebaseAuth } from "../../firebase";
 import { errorMessage } from "../../auth/access";
+import { removeAvatar, uploadAvatar } from "../../avatar";
 import { updateOwnProfile } from "../../profile";
 import { MINI_APPS } from "../../portal/miniApps";
 import type { Profile } from "../../types";
@@ -16,6 +17,7 @@ export function ProfileApp({
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const fileRef = useRef<HTMLInputElement>(null);
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -49,6 +51,36 @@ export function ProfileApp({
     }
   }
 
+  async function onPick(file: File | undefined) {
+    if (!file) return;
+    setBusy(true);
+    setError("");
+    try {
+      const photoURL = await uploadAvatar(profile.uid, file);
+      onUpdate({ ...profile, photoURL });
+      setMessage("Your photo has been updated.");
+    } catch (cause) {
+      setError(cause instanceof Error && !("code" in cause) ? cause.message : errorMessage(cause));
+    } finally {
+      setBusy(false);
+      if (fileRef.current) fileRef.current.value = "";
+    }
+  }
+
+  async function onRemove() {
+    setBusy(true);
+    setError("");
+    try {
+      await removeAvatar(profile.uid);
+      onUpdate({ ...profile, photoURL: "" });
+      setMessage("Your photo has been removed.");
+    } catch (cause) {
+      setError(errorMessage(cause));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const assigned = MINI_APPS.filter(
     (app) =>
       app.access === "everyone" ||
@@ -58,6 +90,44 @@ export function ProfileApp({
 
   return (
     <div className="user-stack">
+      <section className="panel">
+        <h2>Photo</h2>
+        <div className="avatar-row">
+          {profile.photoURL ? (
+            <img className="avatar" src={profile.photoURL} alt="" />
+          ) : (
+            <div className="avatar avatar-fallback" aria-hidden="true">
+              {(profile.name || profile.email).slice(0, 1).toUpperCase()}
+            </div>
+          )}
+          <div>
+            <p className="muted">JPEG, PNG, WebP, or GIF, smaller than 5 MB.</p>
+            <div className="user-actions">
+              <input
+                ref={fileRef}
+                type="file"
+                accept="image/*"
+                aria-label="Profile photo"
+                hidden
+                onChange={(event) => void onPick(event.target.files?.[0])}
+              />
+              <button
+                className="ghost"
+                type="button"
+                disabled={busy}
+                onClick={() => fileRef.current?.click()}
+              >
+                {profile.photoURL ? "Replace photo" : "Upload photo"}
+              </button>
+              {profile.photoURL && (
+                <button className="ghost" type="button" disabled={busy} onClick={() => void onRemove()}>
+                  Remove photo
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
       <section className="panel">
         <h2>Account</h2>
         <dl className="meta-list">

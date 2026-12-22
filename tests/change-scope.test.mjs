@@ -20,6 +20,11 @@ test("deployment selects only affected services", () => {
     functions: false,
     rules: true,
   });
+  assert.deepEqual(classify(["storage.rules"]), {
+    hosting: false,
+    functions: false,
+    rules: true,
+  });
   assert.deepEqual(classify(["firebase.json"]), {
     hosting: true,
     functions: true,

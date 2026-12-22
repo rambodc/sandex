@@ -10,6 +10,11 @@ import {
   getFunctions,
   type Functions,
 } from "firebase/functions";
+import {
+  connectStorageEmulator,
+  getStorage,
+  type FirebaseStorage,
+} from "firebase/storage";
 
 const fallback = {
   apiKey: "AIzaSyC0TJo8B0JEJMYkbWbRUN3_CcgqY3sQukM",
@@ -43,6 +48,7 @@ let app: FirebaseApp | undefined;
 let authInstance: Auth | undefined;
 let dbInstance: Firestore | undefined;
 let functionsInstance: Functions | undefined;
+let storageInstance: FirebaseStorage | undefined;
 
 function ensureApp() {
   if (!firebaseConfigured) {
@@ -60,12 +66,14 @@ function ensureApp() {
     authInstance = getAuth(app);
     dbInstance = getFirestore(app);
     functionsInstance = getFunctions(app, "us-central1");
+    storageInstance = getStorage(app);
     if (import.meta.env.VITE_EMULATORS === "true") {
       connectAuthEmulator(authInstance, "http://127.0.0.1:9099", {
         disableWarnings: true,
       });
       connectFirestoreEmulator(dbInstance, "127.0.0.1", 8080);
       connectFunctionsEmulator(functionsInstance, "127.0.0.1", 5001);
+      connectStorageEmulator(storageInstance, "127.0.0.1", 9199);
     }
   }
   return app;
@@ -84,4 +92,9 @@ export function getFirebaseDb() {
 export function getFirebaseFunctions() {
   ensureApp();
   return functionsInstance!;
+}
+
+export function getFirebaseStorage() {
+  ensureApp();
+  return storageInstance!;
 }

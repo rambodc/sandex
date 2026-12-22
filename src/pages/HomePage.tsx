@@ -1,4 +1,3 @@
-import { Link } from "../components/Link";
 import { PublicNav } from "../components/PublicNav";
 import { SceneStage } from "../components/SceneStage";
 
@@ -18,9 +17,6 @@ export function HomePage() {
           Sandex is a Calgary team working on a new way to warm and recover
           Alberta&apos;s oil sands.
         </p>
-        <Link className="action" to="/contact">
-          Get in touch
-        </Link>
       </section>
     </div>
   );

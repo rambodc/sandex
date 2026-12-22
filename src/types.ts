@@ -9,6 +9,7 @@ export interface Profile {
   title: string;
   phone: string;
   notes: string;
+  photoURL: string;
   role: Role;
   status: Status;
   allowedApps: MiniAppId[];

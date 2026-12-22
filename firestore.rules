@@ -28,25 +28,30 @@ service cloud.firestore {
         && apps.size() <= 8
         && apps.hasAll(['profile']);
     }
+    function validPhotoURL(data) {
+      return !('photoURL' in data) || text(data.photoURL, 2000);
+    }
     function validProfileShape(data) {
       return data.keys().hasAll(['email', 'name', 'title', 'phone', 'notes', 'role', 'status', 'allowedApps', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['email', 'name', 'title', 'phone', 'notes', 'role', 'status', 'allowedApps', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['email', 'name', 'title', 'phone', 'notes', 'photoURL', 'role', 'status', 'allowedApps', 'createdAt', 'updatedAt'])
         && text(data.email, 254)
         && text(data.name, 100)
         && text(data.title, 100)
         && text(data.phone, 40)
         && text(data.notes, 2000)
+        && validPhotoURL(data)
         && data.role in ['admin', 'staff']
         && data.status in ['pending', 'active', 'disabled']
         && validAllowedApps(data.allowedApps);
     }
     function safeSelfUpdate() {
       return request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['name', 'title', 'phone', 'notes', 'updatedAt'])
+          .hasOnly(['name', 'title', 'phone', 'notes', 'photoURL', 'updatedAt'])
         && text(request.resource.data.name, 100)
         && text(request.resource.data.title, 100)
         && text(request.resource.data.phone, 40)
         && text(request.resource.data.notes, 2000)
+        && validPhotoURL(request.resource.data)
         && request.resource.data.role == resource.data.role
         && request.resource.data.status == resource.data.status
         && request.resource.data.allowedApps == resource.data.allowedApps

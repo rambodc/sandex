@@ -50,6 +50,7 @@ await ref.set(
     title: existing.data()?.title || "",
     phone: existing.data()?.phone || "",
     notes: existing.data()?.notes || "",
+    photoURL: existing.data()?.photoURL || "",
     role: "admin",
     status: "active",
     allowedApps: ["profile", "users"],

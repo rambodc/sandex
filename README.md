@@ -1,6 +1,6 @@
 # Sandex
 
-Public website and approval-based Firebase workspace for Sandex. The public pages keep the approved dark Monolith Glass design. The private workspace follows the same portal and mini-app pattern used by iRobotX and Uniquem.
+Public website and approval-based Firebase workspace for Sandex. The public site is the approved dark Monolith Glass home page. The private workspace follows the same portal and mini-app pattern used by iRobotX and Uniquem. The top bar on the home page has a single Dashboard button that opens `/signin`, or `/portal` when already signed in. Unknown public routes redirect to `/`.
 
 Firebase project: `sandex-ca` under `rambodc@irobotx.io` (project number `369808615121`). Hosting site: `sandex-ca` (`https://sandex-ca.web.app`). The `sandex.ca` custom domain is not connected in this repository.
 
@@ -55,7 +55,7 @@ If Functions are already deployed, the same account can also request access or s
 - `/request-access` creates a Firebase Auth user and a `users/{uid}` document with `role: "staff"`, `status: "pending"`, and `allowedApps: ["profile"]`.
 - Pending and disabled accounts stay on `/pending`.
 - Active users land on `/portal`.
-- Profile is available to every active user.
+- Profile is available to every active user. Each person can upload, replace, or remove a photo stored at `users/{uid}/avatar` in Firebase Storage, with the download URL saved as `photoURL` on `users/{uid}`.
 - Users is available only to active administrators.
 
 Administrators can approve or reject requests, invite people, and edit role, status, and assigned mini-apps. An administrator cannot demote or disable their own account.
@@ -70,7 +70,7 @@ Administrators can approve or reject requests, invite people, and edit role, sta
 
 Pull requests and branch pushes run lint, typecheck, unit tests, and a production build.
 
-Production deploys from the `production` branch, matching iRobotX. `.github/workflows/production.yml` deploys only the components that changed: Hosting, Functions, or Rules. GitHub authenticates with Workload Identity Federation. Deploys target project `sandex-ca`.
+Production deploys from the `production` branch, matching iRobotX. `.github/workflows/production.yml` deploys only the components that changed: Hosting, Functions, or Rules. Rules deploys include Firestore rules, Firestore indexes, and Storage rules. GitHub authenticates with Workload Identity Federation. Deploys target project `sandex-ca`.
 
 `Prod` environment secrets:
 

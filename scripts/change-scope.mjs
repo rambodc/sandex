@@ -20,7 +20,7 @@ export function classify(files) {
     if (file.startsWith("functions/") && !file.startsWith("functions/test/")) {
       scopes.functions = true;
     }
-    if (/^(firestore\.(rules|indexes\.json))$/.test(file)) scopes.rules = true;
+    if (/^(firestore\.(rules|indexes\.json)|storage\.rules)$/.test(file)) scopes.rules = true;
   }
   return scopes;
 }

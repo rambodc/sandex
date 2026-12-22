@@ -62,6 +62,7 @@ export function publicProfile(uid, data) {
     title: data.title || "",
     phone: data.phone || "",
     notes: data.notes || "",
+    photoURL: data.photoURL || "",
     role: data.role,
     status: data.status,
     allowedApps: data.allowedApps || ["profile"],

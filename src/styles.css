@@ -121,6 +121,19 @@ select {
   color: #f6f3ee;
 }
 
+.dashboard-link {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid rgba(236, 233, 227, 0.28);
+  border-radius: 999px;
+  color: #f1eee8;
+  letter-spacing: 0.01em;
+}
+
+.dashboard-link:hover {
+  border-color: rgba(241, 238, 232, 0.55);
+}
+
 .copy {
   position: relative;
   z-index: 4;
@@ -160,71 +173,6 @@ h1 {
   color: #f1eee8;
   padding-bottom: 7px;
   border-bottom: 1px solid rgba(241, 238, 232, 0.55);
-}
-
-.prose {
-  border-top: 1px solid rgba(236, 233, 227, 0.12);
-  padding-top: 30px;
-  max-width: 440px;
-}
-
-.prose p {
-  margin: 0 0 20px;
-  font-size: 16px;
-  line-height: 1.7;
-  font-weight: 300;
-  color: rgba(236, 233, 227, 0.6);
-}
-
-.focus {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  max-width: 490px;
-  border-top: 1px solid rgba(236, 233, 227, 0.12);
-}
-
-.focus li {
-  padding: 15px 0;
-  border-bottom: 1px solid rgba(236, 233, 227, 0.12);
-}
-
-.focus h2 {
-  margin: 0 0 6px;
-  font-size: 17px;
-  font-weight: 400;
-  color: #f1eee8;
-}
-
-.focus p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.6;
-  font-weight: 300;
-  color: rgba(236, 233, 227, 0.58);
-}
-
-.contact-layout {
-  position: relative;
-  z-index: 4;
-  display: grid;
-  grid-template-columns: minmax(280px, 460px) minmax(320px, 560px);
-  gap: 48px;
-  justify-content: space-between;
-  padding: 120px 96px 80px 72px;
-}
-
-.studio p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.9;
-  font-weight: 300;
-  color: rgba(236, 233, 227, 0.62);
-}
-
-.studio p:first-child {
-  color: #f1eee8;
-  font-weight: 400;
 }
 
 .panel {
@@ -450,6 +398,34 @@ h1 {
   margin: 0;
 }
 
+.avatar-row {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(236, 233, 227, 0.18);
+  background: rgba(14, 16, 20, 0.55);
+}
+
+.avatar-header {
+  width: 36px;
+  height: 36px;
+}
+
+.avatar-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f1eee8;
+  font-weight: 400;
+}
+
 .user-stack {
   display: grid;
   gap: 16px;
@@ -488,32 +464,9 @@ h1 {
   font-weight: 300;
 }
 
-.menu-button {
-  display: none;
-  background: transparent;
-  border: 0;
-  color: #ece9e3;
-}
-
 @media (max-width: 900px) {
   .bar {
     padding: 0 20px;
-  }
-
-  .links {
-    display: none;
-  }
-
-  .links.open {
-    display: flex;
-    position: absolute;
-    top: 64px;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    gap: 18px;
-    padding: 20px;
-    background: #090a0c;
   }
 
   .shade {
@@ -525,10 +478,6 @@ h1 {
     );
   }
 
-  .menu-button {
-    display: block;
-  }
-
   .copy,
   .copy.home {
     position: relative;
@@ -537,7 +486,6 @@ h1 {
     margin: 48px 24px 64px;
   }
 
-  .contact-layout,
   .portal-main {
     grid-template-columns: 1fr;
     padding: 40px 24px 64px;

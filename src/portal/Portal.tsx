@@ -42,6 +42,13 @@ export function Portal({ path }: { path: string }) {
         </Link>
         <nav className="links" aria-label="Workspace">
           {!launcher && <Link to="/portal">Mini-apps</Link>}
+          {profile.photoURL ? (
+            <img className="avatar avatar-header" src={profile.photoURL} alt="" />
+          ) : (
+            <span className="avatar avatar-header avatar-fallback" aria-hidden="true">
+              {(profile.name || profile.email).slice(0, 1).toUpperCase()}
+            </span>
+          )}
           <button
             className="ghost"
             type="button"
