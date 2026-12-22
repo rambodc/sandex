@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env*
+!.env.example
+.firebase/
+*-debug.log*
+.secret*
+credentials*.json
+test-results/
+playwright-report/
+*.tsbuildinfo
+gha-creds-*.json
+functions/node_modules/
+.DS_Store
+firestore-debug.log
+ui-debug.log
+firebase-debug.log
