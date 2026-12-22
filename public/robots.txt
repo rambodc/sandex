@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /signin
+Disallow: /request-access
+Disallow: /pending
+Disallow: /forgot-password
+Disallow: /accept-invite
+Disallow: /auth
+Disallow: /portal

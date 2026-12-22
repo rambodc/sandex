@@ -1,0 +1,88 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+    function profile() {
+      return get(userPath(request.auth.uid)).data;
+    }
+    function isActiveAdmin() {
+      return signedIn()
+        && exists(userPath(request.auth.uid))
+        && profile().role == 'admin'
+        && profile().status == 'active';
+    }
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function text(value, max) {
+      return value is string && value.size() <= max;
+    }
+    function validAllowedApps(apps) {
+      return apps is list
+        && apps.size() >= 1
+        && apps.size() <= 8
+        && apps.hasAll(['profile']);
+    }
+    function validPhotoURL(data) {
+      return !('photoURL' in data) || text(data.photoURL, 2000);
+    }
+    function validProfileShape(data) {
+      return data.keys().hasAll(['email', 'name', 'title', 'phone', 'notes', 'role', 'status', 'allowedApps', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['email', 'name', 'title', 'phone', 'notes', 'photoURL', 'role', 'status', 'allowedApps', 'createdAt', 'updatedAt'])
+        && text(data.email, 254)
+        && text(data.name, 100)
+        && text(data.title, 100)
+        && text(data.phone, 40)
+        && text(data.notes, 2000)
+        && validPhotoURL(data)
+        && data.role in ['admin', 'staff']
+        && data.status in ['pending', 'active', 'disabled']
+        && validAllowedApps(data.allowedApps);
+    }
+    function safeSelfUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['name', 'title', 'phone', 'notes', 'photoURL', 'updatedAt'])
+        && text(request.resource.data.name, 100)
+        && text(request.resource.data.title, 100)
+        && text(request.resource.data.phone, 40)
+        && text(request.resource.data.notes, 2000)
+        && validPhotoURL(request.resource.data)
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.status == resource.data.status
+        && request.resource.data.allowedApps == resource.data.allowedApps
+        && request.resource.data.email == resource.data.email;
+    }
+    function adminKeepsOwnAccess(uid) {
+      return uid != request.auth.uid
+        || (request.resource.data.role == 'admin' && request.resource.data.status == 'active');
+    }
+
+    match /users/{uid} {
+      allow get: if isOwner(uid) || isActiveAdmin();
+      allow list: if isActiveAdmin();
+      allow create: if isOwner(uid)
+        && validProfileShape(request.resource.data)
+        && request.resource.data.role == 'staff'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.allowedApps == ['profile']
+        && request.auth.token.email is string
+        && request.resource.data.email.lower() == request.auth.token.email.lower();
+      allow update: if (isOwner(uid) && safeSelfUpdate())
+        || (isActiveAdmin()
+          && validProfileShape(request.resource.data)
+          && request.resource.data.email == resource.data.email
+          && request.resource.data.createdAt == resource.data.createdAt
+          && adminKeepsOwnAccess(uid));
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
