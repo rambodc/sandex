@@ -1,5 +1,8 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { chopsTrackKey, homeTrackKey } from "../src/learn/audioKeys";
+import { readManifest, trackSrc } from "../src/learn/audioManifest";
 import { METHODS } from "../src/learn/content";
 import { STEPS } from "../src/learn/chopsdata";
 
@@ -23,6 +26,46 @@ describe("recovery methods", () => {
     expect(METHODS.chops.lesson).toBe("/learn/chops");
     for (const id of ["mining", "sagd", "css", "multi", "solvent"] as const) {
       expect(METHODS[id].lesson).toBeUndefined();
+    }
+  });
+});
+
+describe("audio manifest", () => {
+  it("lists every keyed track and points at a public file", () => {
+    const manifest = readManifest(
+      JSON.parse(readFileSync(resolve("public/audio/manifest.json"), "utf8")),
+    );
+    const keys = [
+      "home-intro",
+      "home-deep",
+      "region-athabasca",
+      "region-peace",
+      "region-cold",
+      "region-clearwater",
+      "region-lloyd",
+      "region-athabasca-deep",
+      "region-peace-deep",
+      "region-cold-deep",
+      "region-clearwater-deep",
+      "region-lloyd-deep",
+      "chops-well",
+      "chops-perf",
+      "chops-worm",
+      "chops-foam",
+      "chops-pump",
+      "chops-well-deep",
+      "chops-perf-deep",
+      "chops-worm-deep",
+      "chops-foam-deep",
+      "chops-pump-deep",
+      "ambient-home",
+      "ambient-chops",
+    ];
+    expect(Object.keys(manifest).sort()).toEqual([...keys].sort());
+    for (const key of keys) {
+      expect(trackSrc(manifest[key])).toBe(`/audio/${manifest[key].file}`);
+      expect(manifest[key].duration).toBeGreaterThan(0);
+      readFileSync(resolve("public/audio", manifest[key].file));
     }
   });
 });

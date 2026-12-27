@@ -1,26 +1,170 @@
 {
-  "home-intro": { "src": "/audio/home-intro.mp3", "title": "What oil sands are" },
-  "home-deep": { "src": "/audio/home-deep.mp3", "title": "Bitumen and heavy oil" },
-  "region-athabasca": { "src": "/audio/region-athabasca.mp3", "title": "Athabasca region" },
-  "region-peace": { "src": "/audio/region-peace.mp3", "title": "Peace River region" },
-  "region-cold": { "src": "/audio/region-cold.mp3", "title": "Cold Lake region" },
-  "region-clearwater": { "src": "/audio/region-clearwater.mp3", "title": "Clearwater region" },
-  "region-lloyd": { "src": "/audio/region-lloyd.mp3", "title": "Lloydminster belt region" },
-  "region-athabasca-deep": { "src": "/audio/region-athabasca-deep.mp3", "title": "Athabasca geology" },
-  "region-peace-deep": { "src": "/audio/region-peace-deep.mp3", "title": "Peace River geology" },
-  "region-cold-deep": { "src": "/audio/region-cold-deep.mp3", "title": "Cold Lake geology" },
-  "region-clearwater-deep": { "src": "/audio/region-clearwater-deep.mp3", "title": "Clearwater geology" },
-  "region-lloyd-deep": { "src": "/audio/region-lloyd-deep.mp3", "title": "Lloydminster belt geology" },
-  "chops-well": { "src": "/audio/chops-well.mp3", "title": "Drill and case the well" },
-  "chops-perf": { "src": "/audio/chops-perf.mp3", "title": "Open large holes into the sand" },
-  "chops-worm": { "src": "/audio/chops-worm.mp3", "title": "Sand flows in and wormholes grow" },
-  "chops-foam": { "src": "/audio/chops-foam.mp3", "title": "Foamy oil pushes from within" },
-  "chops-pump": { "src": "/audio/chops-pump.mp3", "title": "The pump lifts the slurry" },
-  "chops-well-deep": { "src": "/audio/chops-well-deep.mp3", "title": "Casing, cement and the sump" },
-  "chops-perf-deep": { "src": "/audio/chops-perf-deep.mp3", "title": "Perforation design" },
-  "chops-worm-deep": { "src": "/audio/chops-worm-deep.mp3", "title": "How wormholes keep growing" },
-  "chops-foam-deep": { "src": "/audio/chops-foam-deep.mp3", "title": "Foamy-oil flow" },
-  "chops-pump-deep": { "src": "/audio/chops-pump-deep.mp3", "title": "The progressing cavity pump" },
-  "ambient-home": { "src": "/audio/ambient-home.mp3", "title": "Home ambient" },
-  "ambient-chops": { "src": "/audio/ambient-chops.mp3", "title": "CHOPS ambient" }
+ "ambient-chops": {
+  "file": "ambient-chops.mp3",
+  "title": "Ambient sound",
+  "kind": "ambient",
+  "duration": 48.0,
+  "transcript": ""
+ },
+ "ambient-home": {
+  "file": "ambient-home.mp3",
+  "title": "Ambient sound",
+  "kind": "ambient",
+  "duration": 48.0,
+  "transcript": ""
+ },
+ "chops-foam-deep": {
+  "file": "chops-foam-deep.mp3",
+  "title": "Foamy-oil flow",
+  "kind": "deep",
+  "duration": 85.4,
+  "transcript": "Deep dive: foamy-oil flow. Heavy oil in these reservoirs holds gas in solution. In most cases, the oil is more than ninety percent saturated with methane, and the dissolved gas is more than ninety percent methane, with less than ten percent carbon dioxide. There is no free gas in the pores of the sand before production begins. As the well produces, pressure drops. Below the saturation pressure, the dissolved gas comes out of solution. In a lighter oil, those bubbles would quickly join together into a continuous gas phase. In heavy oil, because of its viscosity and molecular weight, the gas stays suspended as many small bubbles. The name foamy oil comes from the stable, oil-continuous foam that the produced fluids formed, which had an unusually high viscosity. Inside the reservoir, these dispersed bubbles do two useful things. As they expand, they add driving force, pushing the oil toward the well, and they reduce the effective viscosity of the oil. Foamy oil also increases the apparent critical gas saturation, the amount of gas that can build up before gas starts to flow freely. And foamy oil helps loosen sand, feeding the growth of wormholes. Together with the weight of the rock above, the release and expansion of solution gas provides the driving energy for CHOPS. Foamy-oil flow is difficult to model in traditional reservoir simulators, which is one reason CHOPS remains hard to predict."
+ },
+ "chops-foam": {
+  "file": "chops-foam.mp3",
+  "title": "Foamy oil pushes from within",
+  "kind": "narration",
+  "duration": 28.8,
+  "transcript": "Step four: foamy oil pushes from within. Heavy oil holds dissolved gas, and more than ninety percent of that gas is methane. When the pressure drops near the well, the gas comes out of solution as tiny bubbles. Because the oil is so thick, the bubbles stay dispersed instead of merging into one continuous gas. As the bubbles expand, they help drive the mixture of oil and sand toward the well. This foamy oil helps keep pressure up, and it helps loosen the sand."
+ },
+ "chops-perf-deep": {
+  "file": "chops-perf-deep.mp3",
+  "title": "Perforation design",
+  "kind": "deep",
+  "duration": 74.1,
+  "transcript": "Deep dive: perforation design. Perforations are holes shot through the steel casing and the cement, opening a path between the well and the oil sand. In the early heavy-oil wells of the Lloydminster area, small perforations, about ten to twelve millimetres, were used, and those wells produced only small amounts of sand. CHOPS wells use much larger holes. The holes are more than twenty millimetres across, and usually twenty-three to twenty-eight millimetres. They are shot at a density of twenty-six or thirty-nine holes per metre, and they are fully phased, meaning they are spaced all the way around the pipe, whatever the angle of the well. They are preferably shot underbalanced, with the pressure in the well lower than the pressure in the reservoir, so that fluid and sand tend to flow toward the well as the holes are made. How much of the reservoir is opened depends on its thickness. In thin pay, less than six metres, the entire pay zone is perforated. In thicker pay, six to eight metres is perforated, toward the bottom of the pay interval. No screens, slotted liners or gravel packs are installed. The large, open holes are the entry points where sand begins to flow in with the oil, and that sand flow is what allows wormholes to start growing out into the reservoir."
+ },
+ "chops-perf": {
+  "file": "chops-perf.mp3",
+  "title": "Open large holes into the sand",
+  "kind": "narration",
+  "duration": 26.9,
+  "transcript": "Step two: open large holes into the sand. Once the casing and cement are in place, large holes, called perforations, are shot through the steel and cement into the oil sand. In most wells, these holes are deliberately kept small or blocked with screens to keep sand out. In a CHOPS well, it is the opposite. The holes are large, and they are left open on purpose, so that sand can flow in along with the heavy oil."
+ },
+ "chops-pump-deep": {
+  "file": "chops-pump-deep.mp3",
+  "title": "The progressing cavity pump",
+  "kind": "deep",
+  "duration": 84.5,
+  "transcript": "Deep dive: the progressing cavity pump. The progressing cavity pump is a key part of CHOPS technology. It increases the drawdown, the pressure difference that pulls fluid into the well. The pump has a stator, typically about four and a quarter inches across, threaded onto the bottom of the tubing, and a helical steel rotor inside it. The rotor is turned by a rod string running down inside the tubing, driven at the surface by a drivehead on the wellhead. As the rotor turns, sealed cavities move steadily upward, carrying the slurry of oil, sand, water and gas. The slurry rises inside the three-and-a-half-inch or four-and-a-half-inch tubing. Free methane separates and escapes up the space between the casing and the tubing. A torque anchor, or no-turn tool, keeps the tubing from backing off as the rods rotate. It was originally placed above the stator, and later often at the bottom of the stator, just above the tailpipe, so gas can escape freely up the annulus. The tailpipe below the stator is about half a metre long, with vertical slots ten to twelve millimetres wide, and a metal tag bar across the bottom. The pump intake is set one to two metres below the lowest perforation, so the slurry can mix in the annulus and the lower perforations do not sand off. Sand wears the pump, and very thick oil is a limit: pumps struggle with oils of about one hundred thousand centipoise or more, because the drag in the tubing is too high."
+ },
+ "chops-pump": {
+  "file": "chops-pump.mp3",
+  "title": "The pump lifts the slurry",
+  "kind": "narration",
+  "duration": 29.4,
+  "transcript": "Step five: the pump lifts the slurry. Near the bottom of the well hangs a progressing cavity pump. Inside it, a twisting steel rotor turns inside a lined tube, and the turning motion carries the mixture of oil, sand and water upward. The slurry rises inside the tubing, which is three and a half or four and a half inches wide. The pump intake sits one to two metres below the lowest perforation. Free methane separates from the slurry and escapes up the outside of the tubing."
+ },
+ "chops-well-deep": {
+  "file": "chops-well-deep.mp3",
+  "title": "Casing, cement and the sump",
+  "kind": "deep",
+  "duration": 85.3,
+  "transcript": "Deep dive: casing, cement and the sump. Standard CHOPS wells are vertical, or slanted up to forty-five degrees from vertical. Slant wells are drilled from multi-well pads, which suit the many wells needed in shallow heavy-oil areas, and they can reach a good horizontal distance at shallow depth. The well is drilled into a thin layer of loose sand soaked with heavy oil, mostly three hundred and fifty to one thousand metres deep in the Heavy Oil Belt. Near the surface, surface casing is cemented along its full length, up to the surface. Below that, the production casing is the Canadian CHOPS standard: seven-inch steel casing set in a nine-inch hole, cemented in place. Some operators tried five-and-a-half-inch casing in a seven-inch hole, but it was not widely adopted, because of limits on workover tools and because distorted casing could trap the pump. Unlike many sand-producing wells, a CHOPS well has no liner, no screen and no gravel pack. Inside the casing, the pump hangs on three-and-a-half-inch or four-and-a-half-inch tubing. Below the pump is a short tailpipe, about half a metre long, with vertical slots ten to twelve millimetres wide. And below that is the sump, sometimes called the rathole. CHOPS wells are drilled and cased deeper than the pump seating depth, leaving one to four joints of seven-inch casing below the pump. The sump acts as a buffer for the heavy rush of sand when the well starts up, when sand can be ten to forty percent of the flow."
+ },
+ "chops-well": {
+  "file": "chops-well.mp3",
+  "title": "Drill and case the well",
+  "kind": "narration",
+  "duration": 33.7,
+  "transcript": "Step one: drill and case the well. CHOPS stands for cold heavy oil production with sand. A CHOPS well is drilled straight down, or slanted up to forty-five degrees, into a thin layer of loose sand soaked with heavy oil. Steel casing is then cemented in place, all the way to the bottom of the well. In the Heavy Oil Belt, these wells are mostly three hundred and fifty to one thousand metres deep. No liner, screen or gravel pack is installed, because this well is meant to let sand in."
+ },
+ "chops-worm-deep": {
+  "file": "chops-worm-deep.mp3",
+  "title": "How wormholes keep growing",
+  "kind": "deep",
+  "duration": 86.6,
+  "transcript": "Deep dive: how wormholes keep growing. Wormhole growth and foamy-oil flow are the two main mechanisms of CHOPS. When sand flows into the well, it changes the pore pressure and the stresses in the formation around it. The loose sand can then fail, by shear or by tension, creating zones of higher permeability. As more sand is carried out, branching channels called wormholes spread outward from the well. They form quickly and can grow to hundreds of metres long. They create an altered zone around the well that can be detected with seismic surveys. For a wormhole to keep growing, two conditions must be met. First, the pressure gradient at the tip of the wormhole must be high enough to carry sand grains away from the tip. Second, the pressure drop along the length of the wormhole must be high enough to move that sand all the way to the wellbore. If either condition fails, growth stops. The wormholes are not empty tunnels. They are filled with loose sand in oil, but that loose sand is much easier for oil to flow through. There is a strong link between the oil rate and the amount of sand produced: the more sand produced, the higher the oil production usually is. When sand is deliberately produced, recovery is about ten percent, compared with five to six percent when sand filters are used. At start-up, sand can be ten to forty percent of the flow, falling later to about half a percent to ten percent."
+ },
+ "chops-worm": {
+  "file": "chops-worm.mp3",
+  "title": "Sand flows in and wormholes grow",
+  "kind": "narration",
+  "duration": 33.6,
+  "transcript": "Step three: sand flows in and wormholes grow. As sand is carried into the well and up to the surface, the sand around the well loosens. Branching channels, called wormholes, begin to spread outward into the reservoir. These channels give the heavy oil an easier path to the well, so more oil can be produced. At start-up, sand can make up ten to forty percent of the flow. Later, it settles to about half a percent to ten percent. And the wormholes are not empty tunnels. They are filled with loose sand in oil."
+ },
+ "home-deep": {
+  "file": "home-deep.mp3",
+  "title": "Bitumen and heavy oil",
+  "kind": "deep",
+  "duration": 84.8,
+  "transcript": "Let's look more closely at bitumen and heavy oil. Oil sands are sand and sandstone deposits soaked in bitumen. The mixture is sand, clay, water and bitumen. Around each sand grain there is a thin film of water, and the bitumen fills much of the space between the grains. Bitumen is an extremely viscous heavy oil. At reservoir temperatures it does not flow easily on its own, so the conventional methods used to produce lighter crude oil do not work. Instead, the bitumen has to be mined, or heated in place with steam so that its viscosity drops and it can flow. To transport bitumen, it is either heated or diluted with lighter hydrocarbons. Heavy oil is a little more fluid than bitumen. It is still thick, but in loose sands it can move toward a well without heat. That difference shapes the recovery methods. Where the oil is bitumen, mining and steam methods such as steam-assisted gravity drainage, or SAGD, and cyclic steam are used. Where the oil is heavy oil in loose sand, cold methods can work: CHOPS, which deliberately produces sand along with the oil, and open-hole multilateral wells that produce without steam. Alberta has three officially designated oil sands areas: Athabasca, Peace River and Cold Lake. Beyond them, the Clearwater region and the Lloydminster belt hold heavy oil."
+ },
+ "home-intro": {
+  "file": "home-intro.mp3",
+  "title": "What oil sands are",
+  "kind": "narration",
+  "duration": 35.5,
+  "transcript": "Welcome to Sandex. Oil sands are deposits of sand and sandstone soaked in bitumen. They are a mix of sand, clay, water and bitumen, an oil so thick it barely flows on its own. Heavy oil is a little more fluid, and it can move toward a well without heat. On this three-dimensional map, you can explore where these deposits lie across Alberta and western Saskatchewan. Choose a region to learn what kind of oil it holds, how deep it sits, and which recovery methods are used there. Then follow the CHOPS lesson to see how heavy oil can be produced without heat."
+ },
+ "region-athabasca-deep": {
+  "file": "region-athabasca-deep.mp3",
+  "title": "Athabasca geology",
+  "kind": "deep",
+  "duration": 79.8,
+  "transcript": "Athabasca geology, in more depth. Alberta has three primary regions officially designated as oil sands areas, and Athabasca is the largest by both area and production, spanning about ninety-three thousand square kilometres. The bitumen is located primarily within the Wabiskaw Member and the McMurray Formation sandstones. The McMurray sands include channel sands laid down in valleys cut into the older sediments below. Some of these channel sands were reworked many times over the long period of deposition, which gradually removed weaker grains such as feldspar and rock fragments, leaving sands rich in quartz. When people think of oil sands, they often picture open-pit mining near Fort McMurray. But only about four thousand seven hundred and fifty square kilometres, around five percent of the Athabasca Oil Sands Area, is surface-minable. Oil sands less than seventy-five metres underground are extracted in open pits, where shovels scoop them into haul trucks. The oil sands are then crushed and mixed with hot water, which separates the bitumen from the sand. For deeper deposits, removing the soil and rock above them becomes too costly, so the bitumen is produced in place, using steam, or steam with solvents. The main in-place steam method is steam-assisted gravity drainage, or SAGD."
+ },
+ "region-athabasca": {
+  "file": "region-athabasca.mp3",
+  "title": "Athabasca region",
+  "kind": "narration",
+  "duration": 29.4,
+  "transcript": "Athabasca is the largest oil sands area, covering about ninety-three thousand square kilometres. Its bitumen sits mainly in the Wabiskaw and McMurray sands. The shallow part near Fort McMurray is the only place in Alberta where oil sands are mined. There, shovels and haul trucks dig the oil sands from open pits, and hot water separates the bitumen from the sand. Deeper down, the oil sands are left in place, and steam is used to warm the bitumen so it can flow to a well."
+ },
+ "region-clearwater-deep": {
+  "file": "region-clearwater-deep.mp3",
+  "title": "Clearwater geology",
+  "kind": "deep",
+  "duration": 86.7,
+  "transcript": "Clearwater geology, in more depth. The Clearwater region is named for the Lower Cretaceous Clearwater Formation. In the Cold Lake Oil Sands Area, this formation is best known for thick, bitumen-saturated sands in incised valley fills, up to forty metres thick. Over the last decade, though, significant oil accumulations have been recognized outside Cold Lake, west and northwest of it, that can be produced with open-hole multilateral wells without thermal techniques. In these areas, the Clearwater consists of stacked sandstone deposits from wave-dominated deltas and shorefaces, together with incised shoreface and incised valley fills. There are four major regions of Clearwater multilateral development in central Alberta, where thousands of legs extend from vertical wellbores to reach heavy oil in five different Clearwater zones. The legs may target one or several of these layers from the same pad. The wells are shallow, less than one thousand metres deep. The heavy oil is typically about one thousand to ten thousand centipoise. Since twenty seventeen, the Clearwater has driven much of the growth in Alberta's heavy-oil multilateral production. Historically, the average leg is about fifteen hundred metres long, with about forty-five metres between legs, and about four wells per section. Since initial testing in twenty twenty-one, waterflooding has shown a significant uplift in recovery, and polymer flooding and cyclic gas injection are also being tested."
+ },
+ "region-clearwater": {
+  "file": "region-clearwater.mp3",
+  "title": "Clearwater region",
+  "kind": "narration",
+  "duration": 29.3,
+  "transcript": "The Clearwater region holds heavy oil in the Clearwater Formation, west and northwest of Cold Lake. Since twenty seventeen, it has been developed with open-hole multilateral wells and no steam. Several horizontal legs branch from a single wellbore, often about six legs, each around fifteen hundred metres long. The legs are usually left as open hole. Waterflooding is now used to raise recovery, pushing more of the heavy oil toward the producing wells."
+ },
+ "region-cold-deep": {
+  "file": "region-cold-deep.mp3",
+  "title": "Cold Lake geology",
+  "kind": "deep",
+  "duration": 85.5,
+  "transcript": "Cold Lake geology, in more depth. The Cold Lake Oil Sands Area covers nearly eighteen thousand square kilometres along the Saskatchewan border. Its bitumen is held mainly in the Clearwater Formation. In the Cold Lake Oil Sands Area, the Clearwater is best known for its thick, bitumen-saturated sands filling ancient valleys cut into the sediments below, called incised valley fills. These Clearwater sands can be up to forty metres thick, and the bitumen lies about three hundred and fifty to five hundred and fifty metres down. The Clearwater here is divided into several units, separated by surfaces that record times when the sea spread back over the area. Cold Lake is the main home of cyclic steam in Alberta, where it is used as a vertical-well process. A well injects steam, lets the heat soak in, and then produces the warmed bitumen, and the cycle repeats. Steam-assisted gravity drainage, or SAGD, and solvent methods are also used. The main Cold Lake bitumen is very viscous, more than forty thousand centipoise, which is why it is produced with heat. On the colder-production fringes, viscosities of about fifteen thousand to forty thousand centipoise have been reported. CHOPS is used in the southern part of the Cold Lake area. One early pilot of cold production with sand found that removing sand damaged the shale caprock, which let water from an overlying aquifer flow in."
+ },
+ "region-cold": {
+  "file": "region-cold.mp3",
+  "title": "Cold Lake region",
+  "kind": "narration",
+  "duration": 29.2,
+  "transcript": "Cold Lake covers nearly eighteen thousand square kilometres along the Saskatchewan border. Thick Clearwater sands, up to forty metres thick, hold bitumen about three hundred and fifty to five hundred and fifty metres down. Cold Lake is the main home of cyclic steam in Alberta. Steam-assisted gravity drainage, or SAGD, and solvent methods are also used here. In the southern part of the area, some wells use CHOPS, cold heavy oil production with sand."
+ },
+ "region-lloyd-deep": {
+  "file": "region-lloyd-deep.mp3",
+  "title": "Lloydminster belt geology",
+  "kind": "deep",
+  "duration": 82.8,
+  "transcript": "Lloydminster belt geology, in more depth. The Lloydminster belt straddles the Alberta and Saskatchewan border. Almost all of its CHOPS reservoirs are flat-lying, loose sandstones of the Lower and Middle Mannville Group. These sands were laid down in several settings: river channels in valleys cut several tens of metres into the older sediments, estuary plains, deltas, and shallow marine shorelines. That variety explains the wide range of thicknesses and shapes. Reservoirs range from thin blanket sands, three to five metres thick, to channel sands up to about thirty-five metres thick. In many areas, a vertical well can pass through up to three separate reservoirs, thirty to ninety metres apart. The sands are loose and unconsolidated, with porosities of about twenty-eight to thirty-two percent, and most CHOPS reservoirs have a permeability of about one to four darcies. The heavy oil became viscous through biodegradation: lighter hydrocarbons were lost, and bacteria increased the oil's molecular weight. The sands lie mostly three hundred and fifty to one thousand metres down. This is the heartland of CHOPS. Typical CHOPS wells here are vertical or slanted, up to forty-five degrees from vertical. New drilling in the belt is now mostly open-hole multilateral, especially in the Waseca and Sparky sands. Steam methods, including SAGD, and solvent methods are also used in parts of the belt."
+ },
+ "region-lloyd": {
+  "file": "region-lloyd.mp3",
+  "title": "Lloydminster belt",
+  "kind": "narration",
+  "duration": 31.3,
+  "transcript": "The Lloydminster belt is the heavy-oil belt that straddles the Alberta and Saskatchewan border. Its thin, loose Mannville sands lie mostly three hundred and fifty to one thousand metres down. This is the heartland of CHOPS, cold heavy oil production with sand, where wells deliberately let sand flow in with the heavy oil. New drilling here is now mostly multilateral, with several horizontal legs branching from a single well. Steam and solvent methods are used in parts of the belt as well."
+ },
+ "region-peace-deep": {
+  "file": "region-peace-deep.mp3",
+  "title": "Peace River geology",
+  "kind": "deep",
+  "duration": 70.7,
+  "transcript": "Peace River geology, in more depth. The Peace River Oil Sands Area is the westernmost of Alberta's three officially designated oil sands areas, and it covers over twenty-nine thousand square kilometres. The bitumen here lies in the Bluesky sands, around five hundred to six hundred and fifty metres below the surface. At that depth, mining is not an option, so the bitumen is produced in place with steam. The main approach is cyclic steam stimulation. One well does both jobs. It injects steam at high temperature for a period of weeks to months, then the well is shut in so the heat can soak into the surrounding reservoir, and finally the same well produces the warmed oil and condensed steam. The cycle then repeats. Cyclic steam works best in thick pay zones, more than ten metres, with high-porosity sands, porosities of thirty percent or higher. Steam-assisted gravity drainage, or SAGD, is also used in the area. In SAGD, two horizontal wells run one above the other, about five metres apart. Steam from the upper well warms the bitumen, which drains down to the lower well and is pumped up. Multilateral wells, with several horizontal legs branching from one wellbore, are also part of the picture in Peace River."
+ },
+ "region-peace": {
+  "file": "region-peace.mp3",
+  "title": "Peace River region",
+  "kind": "narration",
+  "duration": 31.4,
+  "transcript": "Peace River is the westernmost oil sands area, covering over twenty-nine thousand square kilometres. Here, the bitumen lies in the Bluesky sands, around five hundred to six hundred and fifty metres down. That is too deep to mine, so the bitumen is produced with steam. The main steam method here is cyclic steam, where one well injects steam, lets the heat soak in, and then produces the warmed oil. Steam-assisted gravity drainage, or SAGD, and multilateral wells are also used in this area."
+ }
 }

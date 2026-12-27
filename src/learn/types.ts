@@ -55,8 +55,11 @@ export type MapData = {
 };
 
 export type AudioTrack = {
-  src: string;
+  file: string;
   title: string;
+  kind: "narration" | "deep" | "ambient";
+  duration: number;
+  transcript: string;
 };
 
 export type AudioManifest = Record<string, AudioTrack>;

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { AMBIENT_VOLUME, readManifest, trackSrc } from "../learn/audioManifest";
 import type { AudioKind, AudioManifest } from "../learn/types";
 
 type Props = {
@@ -8,6 +9,17 @@ type Props = {
   kind: AudioKind;
   onKindChange: (kind: AudioKind) => void;
 };
+
+function prepareAudio(audio: HTMLAudioElement) {
+  audio.preload = "none";
+  audio.setAttribute("playsinline", "true");
+  audio.setAttribute("webkit-playsinline", "true");
+}
+
+function assignSrc(audio: HTMLAudioElement, src: string) {
+  if (audio.getAttribute("src") === src) return;
+  audio.src = src;
+}
 
 export function AudioPlayer({
   trackKey,
@@ -22,14 +34,24 @@ export function AudioPlayer({
   const [playing, setPlaying] = useState(false);
   const [ambientOn, setAmbientOn] = useState(true);
   const [progress, setProgress] = useState(0);
-  const startedRef = useRef(false);
+  const unlockedRef = useRef(false);
+  const playingRef = useRef(false);
+  const ambientOnRef = useRef(true);
+
+  useEffect(() => {
+    playingRef.current = playing;
+  }, [playing]);
+
+  useEffect(() => {
+    ambientOnRef.current = ambientOn;
+  }, [ambientOn]);
 
   useEffect(() => {
     let cancelled = false;
     void fetch("/audio/manifest.json")
       .then((res) => res.json())
-      .then((data: AudioManifest) => {
-        if (!cancelled) setManifest(data);
+      .then((data: unknown) => {
+        if (!cancelled) setManifest(readManifest(data));
       })
       .catch(() => {
         if (!cancelled) setManifest({});
@@ -41,22 +63,37 @@ export function AudioPlayer({
 
   const track = manifest?.[trackKey];
   const title = track?.title || fallbackTitle;
-  const src = track?.src;
-  const ambientSrc = manifest?.[ambientKey]?.src;
+  const src = trackSrc(track);
+  const ambientSrc = trackSrc(manifest?.[ambientKey]);
+  const durationHint = track?.duration || 0;
+
+  useEffect(() => {
+    const voice = voiceRef.current;
+    const ambient = ambientRef.current;
+    if (voice) prepareAudio(voice);
+    if (ambient) {
+      prepareAudio(ambient);
+      ambient.loop = true;
+      ambient.volume = AMBIENT_VOLUME;
+    }
+  }, []);
 
   useEffect(() => {
     const voice = voiceRef.current;
     if (!voice) return;
     const onTime = () => {
-      if (!voice.duration || Number.isNaN(voice.duration)) {
+      const duration =
+        voice.duration && !Number.isNaN(voice.duration) ? voice.duration : durationHint;
+      if (!duration) {
         setProgress(0);
         return;
       }
-      setProgress(voice.currentTime / voice.duration);
+      setProgress(Math.min(1, voice.currentTime / duration));
     };
     const onEnded = () => {
       setPlaying(false);
       setProgress(1);
+      ambientRef.current?.pause();
     };
     voice.addEventListener("timeupdate", onTime);
     voice.addEventListener("ended", onEnded);
@@ -64,36 +101,28 @@ export function AudioPlayer({
       voice.removeEventListener("timeupdate", onTime);
       voice.removeEventListener("ended", onEnded);
     };
-  }, []);
+  }, [durationHint]);
 
   useEffect(() => {
     const voice = voiceRef.current;
-    if (!voice || !src) return;
-    const wasPlaying = startedRef.current && playing;
-    if (voice.getAttribute("src") !== src) {
-      voice.src = src;
-      voice.load();
-      setProgress(0);
-    }
-    if (wasPlaying) {
-      void voice.play().catch(() => setPlaying(false));
-    }
-  }, [src, playing]);
+    if (!voice || !src || !unlockedRef.current) return;
+    assignSrc(voice, src);
+    setProgress(0);
+    if (!playingRef.current) return;
+    void voice.play().catch(() => setPlaying(false));
+  }, [src]);
 
   useEffect(() => {
     const ambient = ambientRef.current;
     if (!ambient) return;
     ambient.loop = true;
-    ambient.volume = 0.18;
-    if (ambientSrc && ambient.getAttribute("src") !== ambientSrc) {
-      ambient.src = ambientSrc;
-      ambient.load();
-    }
-    if (startedRef.current && playing && ambientOn && ambientSrc) {
-      void ambient.play().catch(() => undefined);
-    } else {
+    ambient.volume = AMBIENT_VOLUME;
+    if (!unlockedRef.current || !playing || !ambientOn || !ambientSrc) {
       ambient.pause();
+      return;
     }
+    assignSrc(ambient, ambientSrc);
+    void ambient.play().catch(() => undefined);
   }, [ambientSrc, ambientOn, playing]);
 
   useEffect(() => {
@@ -107,26 +136,35 @@ export function AudioPlayer({
 
   const togglePlay = () => {
     const voice = voiceRef.current;
+    const ambient = ambientRef.current;
     if (!voice || !src) return;
     if (playing) {
       voice.pause();
-      ambientRef.current?.pause();
+      ambient?.pause();
       setPlaying(false);
       return;
     }
-    startedRef.current = true;
-    void voice
-      .play()
-      .then(() => {
-        setPlaying(true);
-        if (ambientOn) void ambientRef.current?.play().catch(() => undefined);
-      })
-      .catch(() => setPlaying(false));
+    // iOS Safari only allows playback that starts inside the tap handler.
+    assignSrc(voice, src);
+    unlockedRef.current = true;
+    const voicePlay = voice.play();
+    if (ambient && ambientOnRef.current && ambientSrc) {
+      ambient.loop = true;
+      ambient.volume = AMBIENT_VOLUME;
+      assignSrc(ambient, ambientSrc);
+      void ambient.play().catch(() => undefined);
+    }
+    void voicePlay
+      .then(() => setPlaying(true))
+      .catch(() => {
+        setPlaying(false);
+        ambient?.pause();
+      });
   };
 
   return (
     <div className={`learn-audio${playing ? " playing" : ""}`} role="region" aria-label="Audio">
-      <audio ref={voiceRef} preload="metadata">
+      <audio ref={voiceRef} preload="none">
         <track kind="captions" />
       </audio>
       <audio ref={ambientRef} preload="none">
@@ -137,6 +175,7 @@ export function AudioPlayer({
         type="button"
         aria-label={playing ? "Pause audio" : "Play audio"}
         onClick={togglePlay}
+        disabled={!src}
       >
         {playing ? (
           <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -163,6 +202,9 @@ export function AudioPlayer({
         <div className="prog" aria-hidden="true">
           <i style={{ width: `${Math.round(progress * 1000) / 10}%` }} />
         </div>
+        {track?.transcript ? (
+          <p className="sr-transcript">{track.transcript}</p>
+        ) : null}
       </div>
       <div className="opts">
         <div className="tracks" role="group" aria-label="Audio track">

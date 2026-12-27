@@ -17,7 +17,7 @@ npm run dev
 
 The web SDK uses the `sandex-ca` defaults in `src/firebase.ts`. `VITE_FIREBASE_*` values in `.env.local` override those defaults.
 
-Narration, deep-dive, and ambient tracks are listed in `public/audio/manifest.json`. Replace the placeholder MP3s in `public/audio/` when the recorded files are ready; keep the same keys.
+Narration, deep-dive, and ambient tracks live in `public/audio/` and are listed in `public/audio/manifest.json`. The player loads the current voice track and the page ambient file on demand after the visitor presses play.
 
 ```sh
 npm run lint
