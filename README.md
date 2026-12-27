@@ -1,6 +1,6 @@
 # Sandex
 
-Public website and approval-based Firebase workspace for Sandex. The public site is the approved dark Monolith Glass home page. The private workspace follows the same portal and mini-app pattern used by iRobotX and Uniquem. The top bar on the home page has a single Dashboard button that opens `/signin`, or `/portal` when already signed in. Unknown public routes redirect to `/`.
+Public website and approval-based Firebase workspace for Sandex. The public site is a 3D oil sands teaching map at `/`, with a CHOPS lesson at `/learn/chops`. The private workspace follows the same portal and mini-app pattern used by iRobotX and Uniquem. Learn pages keep a discreet Portal link that opens `/signin`, or `/portal` when already signed in. Unknown public routes redirect to `/`.
 
 Firebase project: `sandex-ca` under `rambodc@irobotx.io` (project number `369808615121`). Hosting site: `sandex-ca` (`https://sandex-ca.web.app`). The `sandex.ca` custom domain is not connected in this repository.
 
@@ -16,6 +16,8 @@ npm run dev
 ```
 
 The web SDK uses the `sandex-ca` defaults in `src/firebase.ts`. `VITE_FIREBASE_*` values in `.env.local` override those defaults.
+
+Narration, deep-dive, and ambient tracks live in `public/audio/` and are listed in `public/audio/manifest.json`. The player loads the current voice track and the page ambient file on demand after the visitor presses play.
 
 ```sh
 npm run lint

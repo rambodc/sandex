@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AuthProvider, useAuth } from "./auth/AuthContext";
 import { currentPath } from "./nav";
 import { HomePage } from "./pages/HomePage";
+import { ChopsLessonPage } from "./pages/ChopsLessonPage";
 import {
   AcceptInvitePage,
   ForgotPasswordPage,
@@ -21,7 +22,12 @@ const AUTH_PATHS = [
 ];
 
 function isKnownPath(path: string) {
-  return path === "/" || AUTH_PATHS.includes(path) || path.startsWith("/portal");
+  return (
+    path === "/" ||
+    path === "/learn/chops" ||
+    AUTH_PATHS.includes(path) ||
+    path.startsWith("/portal")
+  );
 }
 
 function Routes() {
@@ -36,7 +42,8 @@ function Routes() {
 
   useEffect(() => {
     const titles: Record<string, string> = {
-      "/": "Sandex — Subsurface heat, rethought.",
+      "/": "Sandex — Oil held in sand.",
+      "/learn/chops": "CHOPS · Sandex",
       "/signin": "Sandex — Sign in",
       "/request-access": "Sandex — Request access",
       "/pending": "Sandex — Pending approval",
@@ -72,6 +79,7 @@ function Routes() {
   }, [path, view]);
 
   if (view === "/") return <HomePage />;
+  if (view === "/learn/chops") return <ChopsLessonPage />;
   if (view === "/signin") return <SignInPage />;
   if (view === "/request-access") return <RequestAccessPage />;
   if (view === "/pending") return <PendingPage />;
